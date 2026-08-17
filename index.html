@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta広告配信提案書 | アルファノート株式会社</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E8638A;
+    --pink-light: #FDE8EF;
+    --pink-dark: #C94870;
+    --gray-dark: #1a1a2e;
+    --gray-mid: #4a4a68;
+    --gray-light: #f5f5f7;
+    --white: #ffffff;
+    --accent: #FF9BAD;
+    --border: #e0e0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #f0f0f5;
+    color: var(--gray-dark);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+  }
+
+  /* ============ COVER ============ */
+  .cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 50%, #3d1a2e 100%);
+    color: white;
+    padding: 70px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(232,99,138,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(232,99,138,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative; z-index: 1;
+  }
+
+  .cover-badge {
+    background: var(--pink);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .cover-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .cover-body {
+    position: relative; z-index: 1;
+    margin-top: 50px;
+  }
+
+  .cover-eyebrow {
+    font-size: 12px;
+    color: var(--pink);
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .cover-title {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .cover-title span { color: var(--accent); }
+
+  .cover-subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  .cover-footer {
+    position: relative; z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .cover-to { font-size: 13px; color: rgba(255,255,255,0.85); }
+  .cover-to strong { display: block; font-size: 17px; font-weight: 700; color: white; margin-top: 4px; }
+  .cover-from { text-align: right; font-size: 12px; color: rgba(255,255,255,0.6); }
+  .cover-from strong { display: block; color: rgba(255,255,255,0.85); font-size: 13px; margin-top: 2px; }
+
+  /* ============ SECTION COMMON ============ */
+  .section { padding: 50px 60px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--pink); color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 12px 4px 8px; border-radius: 4px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; width: 4px; height: 4px; background: white; border-radius: 50%; }
+
+  .section-title { font-size: 22px; font-weight: 900; color: var(--gray-dark); line-height: 1.3; margin-bottom: 28px; }
+  .section-title .pink { color: var(--pink); }
+
+  .highlight-box {
+    background: var(--pink-light);
+    border-left: 4px solid var(--pink);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+  }
+  .highlight-box p { font-size: 14px; color: var(--gray-mid); line-height: 1.8; }
+  .highlight-box strong { color: var(--pink-dark); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+  .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+
+  .card { background: var(--gray-light); border-radius: 10px; padding: 20px; border: 1px solid var(--border); }
+  .card-pink { background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%); color: white; border: none; }
+  .card-dark { background: var(--gray-dark); color: white; border: none; }
+
+  .card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--pink); text-transform: uppercase; margin-bottom: 8px; }
+  .card-pink .card-label, .card-dark .card-label { color: var(--accent); }
+
+  .card-value { font-size: 26px; font-weight: 900; line-height: 1.15; margin-bottom: 4px; }
+  .card-unit { font-size: 12px; color: var(--gray-mid); margin-bottom: 6px; }
+  .card-pink .card-unit, .card-dark .card-unit { color: rgba(255,255,255,0.7); }
+  .card-text { font-size: 12px; color: var(--gray-mid); line-height: 1.6; }
+  .card-pink .card-text, .card-dark .card-text { color: rgba(255,255,255,0.85); }
+
+  .stat-row {
+    display: flex; gap: 0;
+    background: var(--gray-light);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .stat-item { flex: 1; padding: 20px 16px; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-label { font-size: 10px; color: var(--gray-mid); letter-spacing: 0.05em; margin-bottom: 6px; }
+  .stat-value { font-size: 26px; font-weight: 900; color: var(--pink); line-height: 1; }
+  .stat-unit { font-size: 11px; color: var(--gray-mid); margin-top: 3px; }
+
+  .reason-list { list-style: none; margin: 24px 0; }
+  .reason-list li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(232,99,138,0.15); align-items: flex-start; }
+  .reason-list li:last-child { border-bottom: none; }
+  .reason-num {
+    background: var(--pink); color: white; font-size: 12px; font-weight: 900;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .reason-content h4 { font-size: 15px; font-weight: 700; color: var(--gray-dark); margin-bottom: 4px; }
+  .reason-content p { font-size: 13px; color: var(--gray-mid); line-height: 1.7; }
+
+  /* ============ COPY CARDS ============ */
+  .copy-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .copy-card.rec { border-color: var(--pink); }
+  .copy-header {
+    background: var(--gray-dark);
+    padding: 12px 22px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .copy-card.rec .copy-header { background: var(--pink); }
+  .copy-badge {
+    background: rgba(255,255,255,0.15);
+    color: white; font-size: 10px; font-weight: 800;
+    padding: 4px 10px; border-radius: 4px; letter-spacing: 0.06em;
+  }
+  .copy-name { font-size: 13px; font-weight: 700; color: white; flex: 1; }
+  .copy-rec-tag {
+    background: white; color: var(--pink-dark);
+    font-size: 10px; font-weight: 900; padding: 3px 10px; border-radius: 10px;
+  }
+  .copy-body { padding: 18px 22px; }
+  .copy-line { font-size: 13px; color: var(--gray-mid); margin-bottom: 8px; line-height: 1.7; }
+  .copy-line .label { display: inline-block; min-width: 84px; font-size: 11px; font-weight: 700; color: var(--pink-dark); }
+  .copy-line strong { color: var(--gray-dark); }
+  .copy-line del { color: #b0b0c0; }
+
+  /* ============ SCHEDULE ============ */
+  .schedule-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .schedule-col { border-right: 1px solid var(--border); }
+  .schedule-col:last-child { border-right: none; }
+  .schedule-head { background: var(--gray-dark); color: white; padding: 12px 16px; text-align: center; font-size: 12px; font-weight: 700; }
+  .schedule-body { padding: 14px 16px; min-height: 90px; }
+  .schedule-item { font-size: 12px; color: var(--gray-mid); line-height: 1.7; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-item.pink-item { color: var(--pink-dark); font-weight: 700; }
+
+  /* ============ PRICE ============ */
+  .price-block {
+    background: var(--gray-dark);
+    border-radius: 14px;
+    padding: 36px 40px;
+    color: white;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-block::before {
+    content: '';
+    position: absolute; top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,99,138,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .price-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; position: relative; z-index: 1; }
+  .price-label { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+  .price-main { text-align: right; }
+  .price-amount { font-size: 44px; font-weight: 900; color: var(--accent); line-height: 1; }
+  .price-tax { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .price-items { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+  .price-row:last-child { border-bottom: none; }
+  .price-row-label { color: rgba(255,255,255,0.8); display: flex; align-items: center; gap: 10px; }
+  .price-row-label .dot { width: 6px; height: 6px; background: var(--pink); border-radius: 50%; flex-shrink: 0; }
+  .price-row-value { font-weight: 700; color: white; }
+  .price-row-value.main { font-size: 18px; color: var(--accent); }
+  .price-note { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 16px; text-align: right; position: relative; z-index: 1; }
+
+  .summary-section { background: linear-gradient(135deg, var(--pink-light) 0%, white 100%); padding: 50px 60px; }
+
+  .footer {
+    background: var(--gray-dark);
+    color: rgba(255,255,255,0.6);
+    padding: 28px 60px;
+    font-size: 11px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer strong { color: white; display: block; margin-bottom: 2px; }
+
+  .divider { height: 4px; background: linear-gradient(90deg, var(--pink) 0%, var(--pink-dark) 100%); }
+
+  .note-list { font-size: 11.5px; color: var(--gray-mid); line-height: 1.9; padding-left: 18px; margin-top: 10px; }
+
+  @media print {
+    body { background: white; }
+    .page { max-width: 100%; }
+    .cover { min-height: auto; }
+    @page { margin: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .cover { padding: 40px 24px; }
+    .section { padding: 36px 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr 1fr; }
+    .price-block { padding: 24px; }
+    .summary-section { padding: 36px 24px; }
+    .footer { padding: 20px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .cover-footer { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .cover-from { text-align: left; }
+    .price-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .price-main { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ COVER ============ -->
+  <div class="cover">
+    <div class="cover-top">
+      <span class="cover-badge">CONFIDENTIAL — 社外秘</span>
+      <span class="cover-date">2026年8月14日（改訂版）</span>
+    </div>
+    <div class="cover-body">
+      <div class="cover-eyebrow">Meta Ad Distribution Proposal</div>
+      <div class="cover-title">
+        WEB記事「その決済端末で大丈夫？」<br>
+        送客のための<span>Meta広告配信</span>ご提案
+      </div>
+      <div class="cover-subtitle">
+        エス通カスタムオーディエンス（サロンDB25,000店舗・決裁権者比率90%）を活用し、<br>
+        特定継続的役務に関心の高いサロン経営者へ精密配信します。
+      </div>
+    </div>
+    <div class="cover-footer">
+      <div class="cover-to">
+        ご提案先
+        <strong>アルファノート株式会社 御中</strong>
+      </div>
+      <div class="cover-from">
+        ご提案元<strong>エステティック通信<br>株式会社新東通信</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ 01: 背景・目的 ============ -->
+  <div class="section">
+    <div class="section-label">Background</div>
+    <div class="section-title">施策の<span class="pink">背景・目的</span></div>
+
+    <div class="highlight-box">
+      <p>
+        エステティック通信WEBに掲載した記事<br>
+        <strong>「その決済端末で大丈夫？エステサロンが知るべき特定継続的役務とおすすめ決済代行」</strong><br>
+        （esthe.news／解説：アルファノート）への送客を目的に、Meta広告を配信するご提案です。
+      </p>
+    </div>
+
+    <p style="font-size:13px; color:var(--gray-mid); line-height:1.8;">
+      記事は「コース契約に対応した決済端末を使わないと規約違反・解約トラブルのリスクがある」という切り口で、
+      決済知識に不安のあるエステサロンオーナーに問題提起する内容です。
+      この記事テーマに関心を持ちやすい層＝<strong>サロン経営者（決裁権者）</strong>に絞り込んで配信することで、
+      効率よく認知拡大とアルファノートへの問い合わせ導線を作ります。
+    </p>
+  </div>
+
+  <!-- ============ 02: ターゲティング設計 ============ -->
+  <div class="section" style="background:var(--gray-light);">
+    <div class="section-label">Targeting Design</div>
+    <div class="section-title">ターゲティング設計と<span class="pink">理由</span></div>
+
+    <div class="card-grid">
+      <div class="card card-pink">
+        <div class="card-label">オーディエンスの核</div>
+        <div class="card-value" style="font-size:16px;">エス通カスタム<br>オーディエンス</div>
+        <div class="card-text" style="margin-top:10px;">読者DB約25,000店舗（決裁権者比率90%）＋Meta類似オーディエンスで補強。「サロン経営者」という職業属性に直接届く唯一の手段。</div>
+      </div>
+      <div class="card">
+        <div class="card-label">性別</div>
+        <div class="card-value" style="font-size:18px; color:var(--gray-dark);">女性中心<br>（男性除外せず）</div>
+        <div class="card-text" style="margin-top:10px;">業界特性上サロン経営者は女性比率が高いと推定されるが、男性オーナー・共同経営者のリーチ機会損失を避けるため完全除外はしない。</div>
+      </div>
+      <div class="card">
+        <div class="card-label">年代</div>
+        <div class="card-value" style="font-size:22px; color:var(--gray-dark);">30〜59歳</div>
+        <div class="card-text" style="margin-top:10px;">開業歴0-5年が45.5%を占め若手経営者も一定数存在する一方、契約・資金繰り判断は経営経験がある層が中心と想定し設定。</div>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card card-dark">
+        <div class="card-label">エリア</div>
+        <div class="card-value" style="font-size:16px;">ペルソナ集中<br>都道府県へ重点配信</div>
+        <div class="card-text" style="margin-top:10px;">サロン絞り込み検索で「フェイシャル／トータル／脱毛メニュー保有」「価格帯中〜高」の条件に該当するサロンが集中するエリアを抽出し重点配信。全国一律配信よりCPAを抑制。</div>
+      </div>
+      <div class="card">
+        <div class="card-label">配信面</div>
+        <div class="card-value" style="font-size:16px; color:var(--gray-dark);">Instagram / Facebook<br>フィード＋ストーリーズ</div>
+        <div class="card-text" style="margin-top:10px;">Meta標準配信面での露出。カスタムオーディエンス配信との親和性が高い面を優先。</div>
+      </div>
+    </div>
+
+    <p style="font-size:11.5px; color:#999; margin-top:8px; line-height:1.8;">
+      ※ 性別・年代の詳細な読者内訳データは媒体資料上に存在しないため、業界傾向および弊誌読者属性（開業歴・業態構成）からの推定に基づく設計です。
+    </p>
+  </div>
+
+  <!-- ============ 02.5: 配信目的・キャンペーン構成 ============ -->
+  <div class="section">
+    <div class="section-label">Campaign Objective</div>
+    <div class="section-title">配信目的と<span class="pink">キャンペーン構成</span></div>
+
+    <div class="highlight-box">
+      <p>
+        今回のご要望を踏まえ、配信目的は<strong>「購入（コンバージョン）」</strong>に設定します。
+        コンバージョンイベントは<strong>LPの資料請求フォーム送信</strong>を計測対象とし、
+        WEB記事誘導とLP直接誘導の2クリエイティブを同一キャンペーン内に設定した上で、
+        Metaの予算自動配分（キャンペーン予算の最適化）機能により、成果の出やすい方へ配分を寄せる設計とします。
+      </p>
+    </div>
+
+    <div class="card-grid-2">
+      <div class="card card-pink">
+        <div class="card-label">クリエイティブ①</div>
+        <div class="card-value" style="font-size:16px;">WEB記事誘導</div>
+        <div class="card-text" style="margin-top:10px;">「サロンのコース契約、その端末で大丈夫？」（案B）。問題提起型の記事で理解を深めてからLPへ送客。</div>
+      </div>
+      <div class="card card-dark">
+        <div class="card-label">クリエイティブ②</div>
+        <div class="card-value" style="font-size:16px;">LP直接誘導</div>
+        <div class="card-text" style="margin-top:10px;">アルファノートLP（回数券・コース対応の決済端末）へ直接遷移。LPの見出し・トーンに合わせた専用コピーを使用。</div>
+      </div>
+    </div>
+
+    <p style="font-size:12.5px; color:var(--gray-mid); line-height:1.8; margin-top:6px;">
+      誘導先LP：<a href="https://www.alpha-note.co.jp/LP/KS_tokueki/index.php?KS_tokueki=18" style="color:var(--pink-dark);">https://www.alpha-note.co.jp/LP/KS_tokueki/index.php?KS_tokueki=18</a>
+    </p>
+
+    <div style="background:#fff8f4;border:1.5px solid #f0c4a8;border-radius:10px;padding:18px 22px;margin-top:18px;">
+      <p style="font-size:12.5px;color:#c05a20;font-weight:800;margin-bottom:10px;">ご質問への回答</p>
+      <p style="font-size:12.5px;color:#7a4030;line-height:1.85;margin-bottom:10px;">
+        <strong>①CPM908円は「認知」目的の実績か</strong><br>
+        いいえ、こちらは弊誌が過去に管理したキャンペーンのうち、<strong>リンククリック（トラフィック）を最適化目的</strong>とした配信の実績平均値です。CPC・CTRをリンククリック単位で計測しているため、認知（リーチ最大化）目的のキャンペーンではありません。
+      </p>
+      <p style="font-size:12.5px;color:#7a4030;line-height:1.85;">
+        <strong>②配信目的を「購入（CV）」に変更</strong><br>
+        承知いたしました。本提案書の予算シミュレーション（次項）に記載のCPM・CTRはトラフィック目的の参考値のため、コンバージョン目的に変更すると<strong>実際のCPM・CPCはこれより変動（多くの場合上昇）する可能性</strong>があります。また配信開始直後はMetaの学習フェーズにあたり、成果が安定するまで1〜2週間ほど数値が変動しやすい点もあらかじめご了承ください。
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ 03: 予算シミュレーション ============ -->
+  <div class="section">
+    <div class="section-label">Budget Simulation</div>
+    <div class="section-title">予算<span class="pink">シミュレーション</span>（実広告費80,000円ベース）</div>
+
+    <p style="font-size:13px; color:var(--gray-mid); margin-bottom:20px; line-height:1.7;">
+      エス通Meta広告の2026年実績平均値（CPM 908円・CTR 1.78%・リーチ比率約54%）から試算した、
+      1ヶ月間・実広告費80,000円配信時の想定値です。
+    </p>
+
+    <div class="card-grid">
+      <div class="card card-pink">
+        <div class="card-label">インプレッション</div>
+        <div class="card-value">約88,000</div>
+        <div class="card-unit">回</div>
+        <div class="card-text">サロン経営者への露出回数</div>
+      </div>
+      <div class="card">
+        <div class="card-label">推定リーチ</div>
+        <div class="card-value">約47,500</div>
+        <div class="card-unit">人</div>
+        <div class="card-text">実ユーザーへの到達数</div>
+      </div>
+      <div class="card">
+        <div class="card-label">推定クリック数</div>
+        <div class="card-value">約1,560</div>
+        <div class="card-unit">件</div>
+        <div class="card-text">記事ページへの遷移件数</div>
+      </div>
+    </div>
+
+    <p style="font-size:11px; color:#aaa; line-height:1.8;">
+      ※ 上記はトラフィック目的キャンペーンの実績平均値からの試算です。<strong>今回は購入（コンバージョン）目的で配信するため、実際のインプレッション・リーチ・クリック数はこれと乖離する可能性があります。</strong>成果を保証するものではありません。
+    </p>
+
+    <div class="section-label" style="margin-top:26px;">CV Estimation</div>
+    <div class="section-title" style="font-size:18px;">資料請求（CV）<span class="pink">想定件数</span></div>
+    <p style="font-size:12.5px; color:var(--gray-mid); margin-bottom:14px; line-height:1.7;">
+      弊誌のCVR実績レンジ（問い合わせ・資料請求ベース：0.2〜0.5%）を参考にした、LP直接誘導クリエイティブの参考試算です。
+    </p>
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-label">CVR 控えめ</div>
+        <div class="stat-value">0.2<span style="font-size:14px;">%</span></div>
+        <div class="stat-unit">想定CPA 約¥25,000</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">CVR 標準</div>
+        <div class="stat-value">0.35<span style="font-size:14px;">%</span></div>
+        <div class="stat-unit">想定CPA 約¥14,000</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">CVR 好調</div>
+        <div class="stat-value">0.5<span style="font-size:14px;">%</span></div>
+        <div class="stat-unit">想定CPA 約¥10,000</div>
+      </div>
+    </div>
+    <p style="font-size:11px; color:#aaa; line-height:1.8;">
+      ※ CVRはLP品質・クリエイティブ・配信時期により大きく変動する参考値です。実際の成果が0件となる可能性も含め、保証するものではありません。
+    </p>
+  </div>
+
+  <!-- ============ 04: 広告クリエイティブ修正案 ============ -->
+  <div class="section" style="background:var(--gray-light);">
+    <div class="section-label">Creative Update</div>
+    <div class="section-title">広告画像 <span class="pink">文言修正案</span></div>
+
+    <div class="highlight-box">
+      <p>
+        現状の画像コピーには<strong>「サロン向け」である旨の明記がない</strong>ため、
+        WEB記事の訴求（特定継続的役務・キャッシュフロー安定・規約違反リスク）と一致させ、
+        サロンオーナーが「自分ごと」として読みたくなるよう文言を修正します。
+      </p>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header">
+        <span class="copy-badge">案A</span>
+        <span class="copy-name">アイキャッチにサロン向けタグを追加（改修コスト最小）</span>
+      </div>
+      <div class="copy-body">
+        <div class="copy-line"><span class="label">アイキャッチ</span><del>決済の専門家に聞く</del> → <strong>エステサロン経営者向け　決済の専門家に聞く</strong></div>
+        <div class="copy-line"><span class="label">メインコピー</span>コース契約、その端末で大丈夫？（変更なし）</div>
+        <div class="copy-line"><span class="label">クレジット</span>解説／アルファノート（変更なし）</div>
+      </div>
+    </div>
+
+    <div class="copy-card rec">
+      <div class="copy-header">
+        <span class="copy-badge">案B</span>
+        <span class="copy-name">メインコピーの主語を明示</span>
+        <span class="copy-rec-tag">推奨</span>
+      </div>
+      <div class="copy-body">
+        <div class="copy-line"><span class="label">アイキャッチ</span>決済の専門家に聞く（変更なし）</div>
+        <div class="copy-line"><span class="label">メインコピー</span><del>コース契約、その端末で大丈夫？</del> → <strong>サロンのコース契約、その端末で大丈夫？</strong></div>
+        <div class="copy-line"><span class="label">クレジット</span>解説／アルファノート（変更なし）</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header">
+        <span class="copy-badge">案C</span>
+        <span class="copy-name">サブコピーで念押し（訴求最大）</span>
+      </div>
+      <div class="copy-body">
+        <div class="copy-line"><span class="label">アイキャッチ</span><del>決済の専門家に聞く</del> → <strong>エステサロンオーナー必見　決済の専門家に聞く</strong></div>
+        <div class="copy-line"><span class="label">メインコピー</span>コース契約、その端末で大丈夫？（変更なし）</div>
+        <div class="copy-line"><span class="label">クレジット</span><del>解説／アルファノート</del> → <strong>解説／アルファノート（エステサロン専門決済代行）</strong></div>
+      </div>
+    </div>
+
+    <p style="font-size:12.5px; color:var(--gray-mid); line-height:1.8; margin-top:6px;">
+      <strong>採用：案B。</strong>画像の改修が最小限でありながら一目で「サロン向け」と伝わり、記事本文（サロン経営者向けの決済実務解説）とも齟齬なく整合するため、こちらでメインコピーを確定いたします。
+    </p>
+
+    <div class="section-label" style="margin-top:30px;">LP-Direct Creative</div>
+    <div class="section-title" style="font-size:18px;">LP直接誘導クリエイティブ <span class="pink">新規作成</span></div>
+
+    <div class="highlight-box">
+      <p>
+        WEB記事誘導とは別に、LPへ直接遷移する広告用のテキストを新規作成しました。
+        遷移先LP（<strong>「回数券・コースメニューがあっても導入できる決済端末」</strong>）の見出し・トーンに寄せることで、
+        <strong>広告をタップしてLPに着地した瞬間の内容の一貫性（メッセージマッチ）</strong>を保ち、離脱を防ぎます。
+      </p>
+    </div>
+
+    <div class="copy-card rec">
+      <div class="copy-header">
+        <span class="copy-badge">LP誘導①</span>
+        <span class="copy-name">LP見出し踏襲型</span>
+        <span class="copy-rec-tag">推奨</span>
+      </div>
+      <div class="copy-body">
+        <div class="copy-line"><span class="label">アイキャッチ</span>エステサロン・美容クリニック様へ</div>
+        <div class="copy-line"><span class="label">メインコピー</span><strong>回数券・コースメニューがあっても導入できる決済端末</strong></div>
+        <div class="copy-line"><span class="label">サブコピー</span>他社に断られてもご相談下さい</div>
+        <div class="copy-line"><span class="label">CTA</span>今なら資料請求無料</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header">
+        <span class="copy-badge">LP誘導②</span>
+        <span class="copy-name">お悩み訴求型</span>
+      </div>
+      <div class="copy-body">
+        <div class="copy-line"><span class="label">アイキャッチ</span>その決済端末、回数券・コース契約に対応してますか？</div>
+        <div class="copy-line"><span class="label">メインコピー</span><strong>審査落ち・非対応でお困りの方はアルファノートへ</strong></div>
+        <div class="copy-line"><span class="label">サブコピー</span>特定継続的役務にも対応。エステサロン導入実績6,000件以上</div>
+        <div class="copy-line"><span class="label">CTA</span>今すぐ無料相談</div>
+      </div>
+    </div>
+
+    <p style="font-size:12.5px; color:var(--gray-mid); line-height:1.8; margin-top:6px;">
+      <strong>推奨：LP誘導①。</strong>LPのファーストビュー見出し・サブコピーをほぼそのまま踏襲することで、広告とLPの文言に断絶がなく、
+      「思っていたページと違う」という違和感（バウンス要因）を最小化できます。WEB記事誘導クリエイティブとは異なるトーン（記事側＝問題提起／LP側＝直接解決策提示）に意図的に分けています。
+    </p>
+  </div>
+
+  <!-- ============ 05: スケジュール ============ -->
+  <div class="section">
+    <div class="section-label">Schedule</div>
+    <div class="section-title">実施<span class="pink">スケジュール</span>（目安）</div>
+
+    <div class="schedule-grid">
+      <div class="schedule-col">
+        <div class="schedule-head">〜8/18(火)</div>
+        <div class="schedule-body">
+          <div class="schedule-item pink-item">文言修正案 確定</div>
+          <div class="schedule-item">クリエイティブ入稿</div>
+          <div class="schedule-item">カスタムオーディエンス構築・エリア抽出</div>
+        </div>
+      </div>
+      <div class="schedule-col">
+        <div class="schedule-head">8/19(水)</div>
+        <div class="schedule-body">
+          <div class="schedule-item pink-item">配信開始</div>
+        </div>
+      </div>
+      <div class="schedule-col">
+        <div class="schedule-head">8/19〜9/18</div>
+        <div class="schedule-body">
+          <div class="schedule-item">配信・定期モニタリング</div>
+          <div class="schedule-item">CTR・クリック数を確認し随時最適化</div>
+        </div>
+      </div>
+      <div class="schedule-col">
+        <div class="schedule-head">配信終了後</div>
+        <div class="schedule-body">
+          <div class="schedule-item">実績レポート納品</div>
+          <div class="schedule-item">（インプレッション・リーチ・クリック数・CTR等）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 06: 料金 ============ -->
+  <div class="section" style="background:var(--gray-light);">
+    <div class="section-label">Investment</div>
+    <div class="section-title">投資<span class="pink">費用</span></div>
+
+    <div class="price-block">
+      <div class="price-header">
+        <div>
+          <div class="price-label">Meta広告配信（1ヶ月・購入目的）</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6); margin-top:8px; line-height:1.6;">
+            カスタムオーディエンス構築・エリア抽出・クリエイティブ調整（2種）・<br>
+            配信運用・実績レポートまでのフルオペレーション込み。<br>
+            WEB記事誘導／LP直接誘導の2クリエイティブは同一予算内でMetaの自動配分（CBO）により運用します。
+          </div>
+        </div>
+        <div class="price-main">
+          <div class="price-amount">¥100,000</div>
+          <div class="price-tax">税別</div>
+        </div>
+      </div>
+      <div class="price-items">
+        <div class="price-row">
+          <div class="price-row-label"><span class="dot"></span>実広告費</div>
+          <div class="price-row-value main">¥80,000</div>
+        </div>
+        <div class="price-row">
+          <div class="price-row-label"><span class="dot"></span>運用費（カスタムオーディエンス構築・エリア抽出・配信運用・レポート）</div>
+          <div class="price-row-value">¥20,000</div>
+        </div>
+      </div>
+      <div class="price-note">※配信期間は1ヶ月間（8/19〜9/18を想定）。別途消費税がかかります。</div>
+    </div>
+  </div>
+
+  <!-- ============ SUMMARY ============ -->
+  <div class="summary-section">
+    <div class="section-label">Conclusion</div>
+    <div class="section-title">本施策の<span class="pink">ポイント</span></div>
+
+    <ul class="reason-list">
+      <li>
+        <div class="reason-num">1</div>
+        <div class="reason-content">
+          <h4>25,000店舗DBによるカスタムオーディエンスで無駄打ちを削減</h4>
+          <p>一般的な年代・性別ターゲティングでは届かない「サロン経営者」という職業属性に、弊誌読者DBを核に直接アプローチします。</p>
+        </div>
+      </li>
+      <li>
+        <div class="reason-num">2</div>
+        <div class="reason-content">
+          <h4>ペルソナ集中エリアへの重点配信でCPAを抑制</h4>
+          <p>サロン絞り込み検索により、記事テーマ（コース契約対応決済）に関心を持ちやすいサロンが集中するエリアへ配信を寄せます。</p>
+        </div>
+      </li>
+      <li>
+        <div class="reason-num">3</div>
+        <div class="reason-content">
+          <h4>「サロン向け」を明示した文言修正で記事内容との整合を担保</h4>
+          <p>現状の画像コピーにない「サロン向け」訴求を追加し、記事本文の内容とクリエイティブの一貫性を確保します。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="footer">
+    <div>
+      <strong>株式会社新東通信</strong>
+      エステティック通信 東京本社 2ユニット
+    </div>
+    <div style="text-align:right;">
+      <strong>担当：成瀬 匡輝</strong>
+      masaki.naruse@shinto-tsushin.co.jp
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
